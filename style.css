@@ -1,0 +1,409 @@
+/* =========================================================
+   Гостиница «Триумф» — тёплая премиальная тема
+   Палитра: эспрессо, крем, песок, золото.
+   Под другого клиента меняются только --gold и --espresso.
+   ========================================================= */
+:root {
+  --espresso: #1b1410;
+  --espresso-2: #241a14;
+  --cream: #fbf7f1;
+  --sand: #f0e7d9;
+  --gold: #c2a06a;
+  --gold-2: #7d5f24;
+  --ink: #241d17;
+  --muted: #6d6154;
+  --line: #e6dbc9;
+  --wrap: 1080px;
+  --serif: Georgia, "Times New Roman", serif;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 16.5px;
+  line-height: 1.6;
+  -webkit-text-size-adjust: 100%;
+}
+
+.wrap {
+  width: 100%;
+  max-width: var(--wrap);
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+a { color: var(--gold-2); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* ---------- шапка ---------- */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(251, 247, 241, 0.96);
+  border-bottom: 1px solid var(--line);
+  backdrop-filter: blur(8px);
+}
+
+.topbar__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 66px;
+}
+
+.brand {
+  font-family: var(--serif);
+  font-size: 1.3rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.topbar__phone {
+  font-family: var(--serif);
+  font-size: 1rem;
+  color: var(--ink);
+  white-space: nowrap;
+  border-bottom: 1px solid var(--gold);
+  padding-bottom: 2px;
+}
+.topbar__phone:hover { text-decoration: none; border-bottom-color: var(--gold-2); }
+
+/* ---------- первый экран ---------- */
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding: 54px 0 44px;
+  color: #f6efe6;
+  background:
+    radial-gradient(120% 90% at 18% 0%, #3a2a1f 0%, rgba(58, 42, 31, 0) 55%),
+    radial-gradient(90% 80% at 100% 100%, #33251b 0%, rgba(51, 37, 27, 0) 60%),
+    linear-gradient(160deg, #1b1410 0%, #241a14 55%, #1b1410 100%);
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 14px;
+  border: 1px solid rgba(194, 160, 106, 0.28);
+  pointer-events: none;
+}
+
+.hero .wrap { position: relative; z-index: 1; }
+
+.hero__tag {
+  display: inline-block;
+  margin: 0 0 18px;
+  padding: 6px 15px;
+  border: 1px solid rgba(194, 160, 106, 0.45);
+  border-radius: 999px;
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.hero h1 {
+  margin: 0 0 16px;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(2rem, 7vw, 3.5rem);
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+}
+
+.lead {
+  margin: 0 0 24px;
+  max-width: 44ch;
+  color: #cbbcaa;
+  font-size: 1.05rem;
+}
+
+.lead--sm { font-size: 1rem; margin-bottom: 20px; }
+.lead a { color: inherit; text-decoration: underline; text-decoration-color: rgba(194, 160, 106, 0.6); }
+
+/* на светлых секциях подзаголовок тёмный, иначе он не читается */
+.section .lead { color: var(--muted); }
+.section--dark .lead { color: #cbbcaa; }
+
+/* ---------- кнопки ---------- */
+.cta { display: flex; flex-wrap: wrap; gap: 12px; margin: 0 0 22px; }
+
+.btn {
+  display: inline-block;
+  padding: 14px 26px;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  font-size: 0.86rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-align: center;
+  transition: background 0.18s, color 0.18s, border-color 0.18s;
+}
+
+.btn--primary {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: #1b1410;
+}
+.btn--primary:hover { background: #d8b57c; border-color: #d8b57c; text-decoration: none; }
+
+.btn--ghost {
+  background: transparent;
+  border-color: rgba(246, 239, 230, 0.42);
+  color: #f6efe6;
+}
+.btn--ghost:hover { background: #f6efe6; border-color: #f6efe6; color: #1b1410; text-decoration: none; }
+
+.section .btn--ghost {
+  border-color: rgba(36, 29, 23, 0.28);
+  color: var(--ink);
+}
+.section .btn--ghost:hover { background: var(--ink); border-color: var(--ink); color: var(--cream); }
+
+/* тонкий разделитель с ромбом */
+.ornament {
+  height: 1px;
+  margin: 6px 0 24px;
+  background: linear-gradient(90deg, rgba(194, 160, 106, 0.7), rgba(194, 160, 106, 0));
+}
+.ornament::before {
+  content: "";
+  display: block;
+  width: 7px;
+  height: 7px;
+  background: var(--gold);
+  transform: translateY(-3px) rotate(45deg);
+}
+
+/* ---------- факты в первом экране ---------- */
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 22px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #b9a894;
+}
+
+.facts li { position: relative; padding-left: 16px; }
+.facts li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.6em;
+  width: 5px;
+  height: 5px;
+  background: var(--gold);
+  transform: rotate(45deg);
+}
+
+/* ---------- секции ---------- */
+.section { padding: 54px 0; background: var(--cream); }
+.section--alt { background: var(--sand); }
+
+.section--dark {
+  background: linear-gradient(160deg, #1b1410, #241a14);
+  color: #f6efe6;
+}
+
+.section h2 {
+  margin: 0 0 24px;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(1.4rem, 4vw, 2rem);
+  letter-spacing: -0.01em;
+}
+
+.section h2::after {
+  content: "";
+  display: block;
+  width: 44px;
+  height: 1px;
+  margin-top: 14px;
+  background: var(--gold);
+}
+
+.small { margin: 18px 0 0; max-width: 72ch; font-size: 0.86rem; color: var(--muted); }
+.section--dark .small { color: #a4957f; }
+
+/* ---------- услуги: сетка с тонкими линиями ---------- */
+.cards {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+}
+
+.card { padding: 24px 20px; background: var(--cream); }
+
+.section--alt .card { background: var(--sand); }
+
+.card h3 {
+  margin: 0 0 8px;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 1.15rem;
+  letter-spacing: 0.02em;
+}
+
+.card p { margin: 0; font-size: 0.9rem; color: var(--muted); }
+
+/* ---------- фотографии (рамки-плейсхолдеры) ---------- */
+.gallery { display: grid; grid-template-columns: 1fr; gap: 18px; }
+
+.gallery__item { margin: 0; }
+
+.gallery__frame {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  border: 1px solid rgba(194, 160, 106, 0.55);
+  background:
+    repeating-linear-gradient(45deg, rgba(194, 160, 106, 0.14) 0 8px, rgba(194, 160, 106, 0) 8px 16px),
+    linear-gradient(160deg, #efe5d5, #e1d3bd);
+}
+
+.gallery__frame::after {
+  content: "фото";
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--serif);
+  font-size: 0.74rem;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: #5f4d34;
+}
+
+.gallery__cap {
+  margin-top: 10px;
+  font-family: var(--serif);
+  font-size: 0.98rem;
+  color: var(--ink);
+}
+
+/* ---------- цены ---------- */
+.price-table { width: 100%; border-collapse: collapse; font-size: 0.97rem; }
+
+.price-table th {
+  padding: 0 0 12px;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.7rem;
+  font-weight: 400;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-align: left;
+}
+
+.price-table td { padding: 15px 0; border-bottom: 1px solid var(--line); }
+.price-table td:first-child { font-family: var(--serif); font-size: 1.05rem; }
+.price-table td:last-child { text-align: right; white-space: nowrap; color: var(--gold-2); }
+.price-table tr:last-child td { border-bottom: 0; }
+
+/* ---------- как забронировать ---------- */
+.features { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; }
+
+.features li {
+  padding: 18px 20px;
+  border-left: 2px solid var(--gold);
+  background: var(--cream);
+  font-size: 0.95rem;
+}
+
+.section--alt .features li { background: #f7f0e4; }
+
+.features strong {
+  display: block;
+  margin-bottom: 4px;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 1.05rem;
+  color: var(--ink);
+}
+
+/* ---------- контакты ---------- */
+address { margin: 0 0 24px; font-style: normal; }
+address p { margin: 0 0 10px; color: #d8cbba; font-size: 1rem; }
+address strong { margin-right: 8px; font-family: var(--serif); font-weight: 400; color: var(--gold); }
+address a { color: #f6efe6; border-bottom: 1px solid rgba(194, 160, 106, 0.6); }
+address a:hover { text-decoration: none; border-bottom-color: var(--gold); }
+
+/* ---------- подвал ---------- */
+.footer {
+  padding: 26px 0 96px;
+  background: #14100c;
+  color: #8d8073;
+  font-size: 0.78rem;
+  letter-spacing: 0.05em;
+}
+.footer p { margin: 0; }
+
+/* ---------- мобильная панель связи ---------- */
+.callbar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 30;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  background: #2a211a;
+}
+
+.callbar a {
+  padding: 16px 8px;
+  background: #1b1410;
+  color: #f6efe6;
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  text-align: center;
+  text-transform: uppercase;
+}
+.callbar a:hover { text-decoration: none; }
+.callbar a:first-child { background: var(--gold); color: #1b1410; }
+
+/* ---------- планшет и десктоп ---------- */
+@media (min-width: 640px) {
+  .cards { grid-template-columns: repeat(2, 1fr); }
+  .gallery { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (min-width: 1000px) {
+  .cards { grid-template-columns: repeat(3, 1fr); }
+  .hero { padding: 92px 0 66px; }
+  .section { padding: 78px 0; }
+  .features { grid-template-columns: repeat(3, 1fr); }
+  .callbar { display: none; }
+  .footer { padding-bottom: 30px; }
+}
+
+/* ---------- модификаторы, приходящие из разметки ---------- */
+.hero--dark { color: #f6efe6; }
+
+.cards--5 { grid-template-columns: 1fr; }
+
+@media (min-width: 1000px) {
+  .cards--5 { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}
